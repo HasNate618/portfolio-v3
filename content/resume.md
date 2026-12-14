@@ -19,7 +19,7 @@ skills:
     items: [Arduino, ESP32, Raspberry Pi, BLE, UART serial, Blender, Onshape, 3D printing]
   - group: Games & AR/VR
     items: [Unity, Meta Quest (Meta XR SDK, XR Interaction Toolkit, OpenXR), Snap Spectacles]
-updated: 2026-11-18
+updated: 2026-12-14
 ---
 # Résumé
 
@@ -47,6 +47,11 @@ updated: 2026-11-18
 - Wrote a {{stat:campus.tools}}-tool agent harness with audit logging, a bounded tool loop and {{stat:campus.tests}} backend tests in CI.
 - Use it in {{stat:campus.courses}} courses for deadlines, studying from slides, and reviewing assignment drafts against the instructions.
 
+### PartCraft
+
+- Fine-tuned Qwen3.5-4B with QLoRA on {{stat:partcraft.conversations}} teacher conversations to write CadQuery for 3D-printing requests.
+- Improved execution from {{stat:partcraft.baseExec}} on the base Qwen3.5-4B to {{stat:partcraft.executable}}, and print-ready parts from {{stat:partcraft.basePrint}} to {{stat:partcraft.printReady}}.
+
 ### Clank
 
 - Built a physical-AI agent whose brain is a local LFM3-Omni-2B vision-language model on llama.cpp that hears a VR game, sees each frame and decides what a simulated Unitree G1 does; the models run as published.
@@ -58,8 +63,3 @@ updated: 2026-11-18
 - Self-host passwords, photos, files, a git remote and AI services behind Caddy and Tailscale, with sops-nix secrets.
 - Set up daily NAS backups, uptime alerts, intrusion detection with CrowdSec, and split-horizon DNS.
 - Run a Hermes Agent per machine that edits only the config, with my approval required on the server.
-
-### AWARE
-
-- Built an on-device home-awareness system running YOLOv8 and YAMNet on a {{stat:aware.boardCost}} Arduino UNO Q with QNN, with no cloud inference.
-- Had an on-device LLM compile commands like "when glass breaks after 10pm alert me" into deterministic rules, then checked them every {{stat:aware.ruleTick}} with no LLM in the loop.
