@@ -14,7 +14,7 @@ section Experience style=entries
 section Projects style=entries
   entry campus heading=data bullets=sync-data,split-data,harness-data,usage
   entry homelab heading=data bullets=repo,containers,backup-data,agent
-  entry aware heading=data bullets=device,eventlog
+  entry partcraft heading=data bullets=corpus,heldout
 
 section Hackathon Awards style=prose
   block awards short
