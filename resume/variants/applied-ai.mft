@@ -15,9 +15,9 @@ section Experience style=entries
 
 section Projects style=entries
   entry campus heading=base bullets=sync,search,harness,usage
-  entry clank heading=base bullets=brain,vulkan
   entry homelab heading=base bullets=repo,selfhost,backup,agent
-  entry aware heading=base bullets=device,rules
+  entry partcraft heading=base bullets=base,results
+  entry clank heading=base bullets=brain,vulkan
 
 section Hackathon Awards style=prose
   block awards short

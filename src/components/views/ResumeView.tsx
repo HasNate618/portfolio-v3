@@ -40,7 +40,13 @@ export function ResumeView({ page }: { page: Page }) {
   const projectBodies = subsections(body, "Projects");
 
   const roles = site.experience.filter((role) => role.onResume);
-  const projects = site.projects.filter((project) => project.onResume);
+  // Sorted by `order`, the same sequence the PDF's manifest lists. The array
+  // order in site.ts is a different one, so filtering alone put the page's
+  // projects out of step with the PDF as soon as PartCraft was added.
+  const projects = site.projects
+    .filter((project) => project.onResume)
+    .slice()
+    .sort((a, b) => a.order - b.order);
   const skills = page.skills ?? [];
 
   const contactLinks = site.contact.links.filter((link) =>
