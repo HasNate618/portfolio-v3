@@ -16,14 +16,14 @@ Nathan's skills grouped by area. Each one links to the project or role files whe
 ## AI and ML
 
 - **LLM agents**: [Campus](projects/campus.md), [NixOS homelab](projects/homelab.md), [AgenticArmy](projects/agenticarmy.md)
-- **Tool calling**: [Campus](projects/campus.md)
+- **Tool calling**: [Campus](projects/campus.md), [PartCraft](projects/partcraft.md)
 - **RAG**: [Campus](projects/campus.md), [NixOS homelab](projects/homelab.md), [Portfolio v2](projects/portfolio-v2.md)
 - **Embeddings and reranking**: [Campus](projects/campus.md)
 - **MCP**: [NixOS homelab](projects/homelab.md)
 - **VLMs**: [3D Western](experience/3d-western.md)
-- **Model evaluation**: [3D Western](experience/3d-western.md)
+- **Model evaluation**: [3D Western](experience/3d-western.md), [PartCraft](projects/partcraft.md)
 - **Ollama**: [TeraGo](experience/terago.md)
-- **llama.cpp**: [NixOS homelab](projects/homelab.md)
+- **llama.cpp**: [NixOS homelab](projects/homelab.md), [PartCraft](projects/partcraft.md)
 - **GGUF on-device LLMs**: [AWARE](projects/aware.md)
 - **YOLOv8**: [AWARE](projects/aware.md)
 - **ONNX Runtime**: [AWARE](projects/aware.md), [Beacon](projects/beacon.md)
@@ -38,7 +38,7 @@ Nathan's skills grouped by area. Each one links to the project or role files whe
 
 ## Languages
 
-- **Python**: [Campus](projects/campus.md), [AWARE](projects/aware.md), [TeraGo](experience/terago.md), [3D Western](experience/3d-western.md), [AgenticArmy](projects/agenticarmy.md)
+- **Python**: [Campus](projects/campus.md), [AWARE](projects/aware.md), [TeraGo](experience/terago.md), [3D Western](experience/3d-western.md), [AgenticArmy](projects/agenticarmy.md), [PartCraft](projects/partcraft.md)
 - **TypeScript and JavaScript**: [Campus](projects/campus.md), [Portfolio v2](projects/portfolio-v2.md), [Other projects](projects/other.md)
 - **Rust**: [ferret](projects/ferret.md), [AgntOS](projects/agntos.md) (abandoned)
 - **C# and .NET**: [Glyph](projects/glyph.md) (.NET 8 and WPF), [Careerly](projects/careerly.md), [Omni-Reality](projects/omni-reality.md)

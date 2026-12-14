@@ -63,9 +63,9 @@ test("the featured projects are the full case-study cards, whole-card clickable"
   assert.match(projects, /<img/, "each card keeps its images");
   assert.match(projects, /rounded-full bg-accent\/10 px-3 py-1/, "the case-study cards carry the stack");
   assert.match(projects, /SQLite/, "and the full covers paragraph");
-  assert.equal(projects.match(/relative rounded-lg border p-6/g)?.length, 5, "the lead plus four featured projects");
-  assert.equal(projects.match(/after:absolute after:inset-0/g)?.length, 5, "the whole card follows its title link");
-  assert.equal(projects.match(/h-auto w-full/g)?.length, 5, "each card carries one lead image");
+  assert.equal(projects.match(/relative rounded-lg border p-6/g)?.length, 6, "the lead plus five featured projects");
+  assert.equal(projects.match(/after:absolute after:inset-0/g)?.length, 6, "the whole card follows its title link");
+  assert.equal(projects.match(/h-auto w-full/g)?.length, 6, "each card carries one lead image");
 });
 
 test("a card's images sit above the stretched title link, so they open the viewer", () => {
@@ -82,7 +82,7 @@ test("each card lists its outward links, GitHub included", () => {
 });
 
 test("the featured section links to real case studies, and only those", () => {
-  for (const id of ["clank", "homelab", "aware"]) {
+  for (const id of ["homelab", "partcraft", "clank", "aware"]) {
     assert.ok(html.includes(`href="/projects/${id}"`), `missing case study link for ${id}`);
   }
   // CareBridge moved off Home; it still has no case-study route to link.
@@ -119,15 +119,16 @@ test("home lists every role, because it is now the only experience page", () => 
   assert.doesNotMatch(html, /All experience/, "and so is its link");
 });
 
-test("Home features Clank right after the lead, and CareBridge is off Home", () => {
+test("Home features the projects in the hand-set order, and CareBridge is off Home", () => {
   const projects = html.slice(html.indexOf('id="projects"'), html.indexOf('id="awards"'));
   const at = (name: string) => projects.indexOf(`>${name}<`);
   assert.ok(
-    at("Campus") < at("Clank") &&
-      at("Clank") < at("NixOS homelab") &&
-      at("NixOS homelab") < at("AWARE") &&
+    at("Campus") < at("NixOS homelab") &&
+      at("NixOS homelab") < at("PartCraft") &&
+      at("PartCraft") < at("Clank") &&
+      at("Clank") < at("AWARE") &&
       at("AWARE") < at("Beacon"),
-    "Campus, Clank, homelab, AWARE, Beacon"
+    "Campus, homelab, PartCraft, Clank, AWARE, Beacon"
   );
   assert.ok(!projects.includes(">CareBridge<"), "CareBridge lives on /projects now");
 });
@@ -176,8 +177,8 @@ test("each home experience entry is a card of bullets plus its case study", () =
   assert.equal(section.match(/hover:border-accent\/40/g)?.length, 5, "every card answers the pointer");
 });
 
-test("the line after the projects counts the rest and lands past the four shown", () => {
-  const rest = site.projects.length - 5;
+test("the line after the projects counts the rest and lands past the six shown", () => {
+  const rest = site.projects.length - 6;
   assert.ok(html.includes(`and ${rest} more`), "the count excludes the cards above");
   assert.match(
     html,

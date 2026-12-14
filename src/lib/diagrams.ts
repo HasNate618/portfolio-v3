@@ -154,6 +154,32 @@ export const DIAGRAMS: Record<string, FlowDiagram> = {
     ],
   },
 
+  /*
+   * PartCraft. The request goes to the fine-tuned model, which writes a CadQuery
+   * program with build or edit. The harness runs it, OpenCascade measures the
+   * solid and PrusaSlicer checks it. A left arrow on the bottom row carries the
+   * check results back to the model, which is the loop.
+   */
+  partcraft: {
+    colsWide: [N, A, N, A, N, A, N].join(" "),
+    colsNarrow: N,
+    items: [
+      node("plain-English request", "1 / 1 / 2 / 2", "1 / 1 / 2 / 2", { kind: "input", sub: "3D-printing part" }),
+      arrow("1 / 2 / 2 / 3", "right", "2 / 1 / 3 / 2"),
+      node("Qwen3.5-4B", "1 / 3 / 2 / 4", "3 / 1 / 4 / 2", { kind: "core", sub: "fine-tuned, build or edit" }),
+      arrow("1 / 4 / 2 / 5", "right", "4 / 1 / 5 / 2"),
+      node("CadQuery program", "1 / 5 / 2 / 6", "5 / 1 / 6 / 2"),
+      arrow("1 / 6 / 2 / 7", "right", "6 / 1 / 7 / 2"),
+      node("harness", "1 / 7 / 2 / 8", "7 / 1 / 8 / 2", { sub: "runs it in a separate process" }),
+      arrow("2 / 7 / 3 / 8", "down", "8 / 1 / 9 / 2"),
+      node("OpenCascade", "3 / 5 / 4 / 6", "9 / 1 / 10 / 2", { sub: "measures the solid" }),
+      arrow("3 / 6 / 4 / 7", "left", "10 / 1 / 11 / 2"),
+      node("PrusaSlicer", "3 / 7 / 4 / 8", "11 / 1 / 12 / 2", { kind: "output", sub: "pinned profile, print-ready?" }),
+      arrow("3 / 4 / 4 / 5", "left", "12 / 1 / 13 / 2"),
+      node("check results", "3 / 3 / 4 / 4", "13 / 1 / 14 / 2", { sub: "back to the model, up to 4 calls" }),
+    ],
+  },
+
   "terago-email": chain([
     { label: "email", kind: "input" },
     { label: "local LLM", sub: "Ollama", kind: "core" },

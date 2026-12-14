@@ -72,10 +72,10 @@ test("software comes before hardware, and each compact section runs strongest fi
 
 test("the case studies keep their hand-set order on top", () => {
   const pos = (name: string) => html.indexOf(`>${name}<`);
-  assert.ok(pos("Campus") < pos("Clank") && pos("Clank") < pos("NixOS homelab") && pos("NixOS homelab") < pos("AWARE"));
-  assert.ok(pos("AWARE") < pos("Beacon"), "Beacon is the newest and sits last");
+  assert.ok(pos("Campus") < pos("NixOS homelab") && pos("NixOS homelab") < pos("PartCraft") && pos("PartCraft") < pos("Clank"));
+  assert.ok(pos("Clank") < pos("AWARE") && pos("AWARE") < pos("Beacon"), "Beacon is the newest and sits last");
   const studies = html.slice(html.indexOf('id="case-studies"'), html.indexOf('id="software-ai-and-games"'));
-  assert.equal(studies.match(/<h3/g)?.length, 5, "five case studies: Campus, Clank, homelab, AWARE, Beacon");
+  assert.equal(studies.match(/<h3/g)?.length, 6, "six case studies: Campus, homelab, PartCraft, Clank, AWARE, Beacon");
   assert.ok(!studies.includes(">CareBridge<"), "CareBridge has no case study page, so it sits in the grid");
 });
 

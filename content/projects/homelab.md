@@ -43,7 +43,7 @@ The server's modules are split by role into access, infrastructure, AI, media an
 ```figure
 src: /projects/homelab-service-inventory.webp
 width: 1600
-height: 833
+height: 860
 alt: Horizontal bar chart of services on the home server by category. AI 16, access 6, infrastructure 6, monitoring 4, media and other 13. Bars are split into hardened containers, other containers and native NixOS services. 28 of the 35 containers start from zero Linux capabilities and block privilege escalation.
 caption: What the server runs, counted from the config. Native services are the ones NixOS provides as modules, like PostgreSQL, Forgejo and Immich.
 ```
@@ -74,7 +74,7 @@ Most days nothing on the server needs me. Uptime Kuma watches the services and n
 ```figure
 src: /projects/homelab-change-loop.webp
 width: 1600
-height: 1037
+height: 1030
 alt: Two rows of six steps. Homelab profile on the server: plan with the full diff, I approve, edit and dry-build on the server, nixos-safe-rebuild, verify units, containers and endpoints, then commit and push. Flow profile on the laptop: investigate, edit, commit directly with no approval gate, nixos-safe-rebuild, I test, then squash and push. Below, what happens if the rebuild goes wrong for either profile: a wrong host target is refused, a failed build activates nothing, and a bad change can be switched back, booted from the previous generation, or reverted.
 caption: Both profiles go through the same rebuild guard. They differ in where I step in.
 ```

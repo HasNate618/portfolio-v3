@@ -245,7 +245,7 @@ export const site: SiteContent = {
       stack: ["Python", "FastAPI", "SQLite", "embeddings", "cross-encoder reranking", "React"],
     },
     {
-      id: "clank", name: "Clank", group: "featured", order: 2, rank: "featured",
+      id: "clank", name: "Clank", group: "featured", order: 4, rank: "featured",
       dates: "Oct 2026 to present", displayRole: "solo",
       onResume: true,
       covers: "A small physical-AI experiment: one local 2B vision-language model hears a commercial VR game, looks at the frame the game just rendered, and decides what a simulated Unitree G1 humanoid should do next. So far it does one task step end to end: JobBot offers his card, the model decides to take it and finds it in the frame, the body reaches, and the game registers the grab. The whole stack, game included, runs on one GPU in about 6.5 GB of VRAM.",
@@ -267,13 +267,57 @@ export const site: SiteContent = {
       stack: ["Python", "LFM3-Omni-2B", "llama.cpp", "MuJoCo", "Vulkan (C, GLSL)", "OpenXR"],
     },
     {
-      id: "homelab", name: "NixOS homelab", group: "featured", order: 3,
+      // Featured order is Campus (lead), homelab, PartCraft, Clank, AWARE, Beacon.
+      // Order is unique across the whole list, so AWARE moved to 19, which was unused.
+      id: "partcraft", name: "PartCraft", group: "featured", order: 3, rank: "featured",
+      dates: "Nov 2026 to present", displayRole: "solo",
+      covers: "I fine-tuned Qwen3.5-4B with QLoRA to write editable CadQuery programs from plain-English 3D-printing requests. I built the training set from a larger teacher model, 2,578 conversations, and kept only the turns that led to a part that passed the checks. On 150 eval cases kept out of training, the base model made 4 working parts while my fine-tuned model made 80.",
+      cardLine: "Qwen3.5-4B fine-tuned with QLoRA on 2,578 teacher conversations to write editable CadQuery programs from plain-English 3D-printing requests.",
+      limits: "Executes means one valid solid, not that every dimension matches the request, and only 19 of the 71 dimensioned test cases had dimension checks, so there is no geometry score. Print-ready means the part slices with one pinned PrusaSlicer profile, and the parts were not printed. One connected solid per request, text only, one training run and one attempt per case.",
+      media: [
+        {
+          src: "/projects/partcraft-hero.webp",
+          alt: "Three cards, each with a held-out prompt and a line drawing of the part made for it: a wall-mounted coat peg, an open desk box, and a round spacer for a 5 mm bolt",
+          width: 1600,
+          height: 604,
+        },
+        {
+          src: "/projects/partcraft-training-parts.webp",
+          alt: "Four isometric line drawings of parts from the training data, each under its request: a bike stand, a cable tidy, a soap dish and a pulley wheel",
+          width: 1600,
+          height: 1240,
+        },
+        {
+          src: "/projects/partcraft-failures.webp",
+          alt: "Stacked bars of the 150 held-out cases for the base model and PartCraft v2, showing the base model failing mostly by inventing an API and the fine-tuned model executing 80",
+          width: 1800,
+          height: 820,
+        },
+      ],
+      file: "/knowledgebase/projects/partcraft.md",
+      links: [
+        { label: "GitHub", href: "https://github.com/HasNate618/partcraft" },
+        { label: "Model (Hugging Face)", href: "https://huggingface.co/hasnate/qwen3.5-4b-partcraft-cad" },
+        { label: "Dataset (Hugging Face)", href: "https://huggingface.co/datasets/hasnate/partcraft-cad" },
+      ],
+      stats: [
+        { key: "executable", label: "of 150 held-out cases execute after fine-tuning (80/150)", value: "53.3%" },
+        { key: "printReady", label: "print-ready end to end after fine-tuning (72/149)", value: "48.3%" },
+        { key: "baseExec", label: "of 150 held-out cases execute on the base model (4/150)", value: "2.7%", home: false },
+        { key: "basePrint", label: "print-ready on the base model (4/150)", value: "2.7%", home: false },
+        { key: "conversations", label: "training conversations from the teacher model", value: "2,578", home: false },
+      ],
+      stack: ["Python", "PyTorch", "Hugging Face Transformers", "PEFT", "CadQuery", "llama.cpp"],
+    },
+
+    {
+      id: "homelab", name: "NixOS homelab", group: "featured", order: 2,
       dates: "May 2026 to present", displayRole: "solo",
       covers: "My laptop and a home server built from used parts are both Linux machines defined in a single repo of Nix/NixOS config, so every package, service and firewall rule is version-controlled and any change can be reviewed and rolled back. The server hosts my passwords, photos, files, git remote and AI services behind Caddy and Tailscale, backs up to a NAS every day, and pushes an alert when something fails. A Hermes Agent profile on each machine makes changes the way I do, by editing the config and rebuilding.",
       cardLine: "My laptop and a home server, both Linux machines defined in a single repo of Nix/NixOS config, so any change can be reviewed and rolled back.",
       limits: "No one else uses it. Every backup lives on one NAS with no off-site copy yet, and container images are not pinned to versions yet. The two agent profiles differ on purpose: the server profile waits for approval on a full diff, and the laptop profile commits directly and asks me to test.",
       media: [
-        { src: "/projects/homelab-architecture.webp", alt: "Architecture diagram. A git repo holds one Nix flake with hosts, modules and sops-encrypted secrets, and both machines build from it. The laptop, flow, runs two Hermes Agent profiles, llama.cpp on an RTX 4060 and the desktop. The server, home, runs 35 containers and 10 native services and backs up to a NAS. Arrows show the homelab profile reaching the server over SSH, and the server's Bifrost gateway using the laptop's local models.", width: 1600, height: 1011 },
+        { src: "/projects/homelab-architecture.webp", alt: "Architecture diagram. A git repo holds one Nix flake with hosts, modules and sops-encrypted secrets, and both machines build from it. The laptop, flow, runs two Hermes Agent profiles, llama.cpp on an RTX 4060 and the desktop. The server, home, runs 35 containers and 10 native services and backs up to a NAS. Arrows show the homelab profile reaching the server over SSH, and the server's Bifrost gateway using the laptop's local models.", width: 1600, height: 1010 },
       ],
       file: "/knowledgebase/projects/homelab.md",
       onResume: true,
@@ -286,7 +330,7 @@ export const site: SiteContent = {
       stack: ["Linux", "Nix flakes", "Docker", "Tailscale", "Caddy", "sops-nix"],
     },
     {
-      id: "aware", name: "AWARE", group: "featured", order: 4,
+      id: "aware", name: "AWARE", group: "featured", order: 19,
       dates: "Jul 2026", displayRole: "solo", event: "Hack the 6ix 2026",
       covers: "A home-awareness device I built solo at Hack the 6ix 2026 on an $80 Arduino UNO Q, with a camera, a microphone and sensors feeding vision and audio models that all run on the board, so there is no cloud inference. You set automations in plain English, like \"when glass breaks after 10pm, alert me\", a small on-board LLM turns each one into a rule, and plain code checks the rules with no LLM in that loop.",
       cardLine: "A home-awareness device on an Arduino UNO Q running YOLOv8n vision, YAMNet audio, a MiniCPM LLM and Piper speech on the board, with no cloud inference.",
