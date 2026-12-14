@@ -295,6 +295,7 @@ export const site: SiteContent = {
         },
       ],
       file: "/knowledgebase/projects/partcraft.md",
+      onResume: true,
       links: [
         { label: "GitHub", href: "https://github.com/HasNate618/partcraft" },
         { label: "Model (Hugging Face)", href: "https://huggingface.co/hasnate/qwen3.5-4b-partcraft-cad" },
@@ -339,7 +340,6 @@ export const site: SiteContent = {
         { src: "/projects/aware-1.webp", alt: "AWARE web dashboard", width: 1200, height: 1122 },
       ],
       file: "/knowledgebase/projects/aware.md",
-      onResume: true,
       rank: "featured",
       links: [{ label: "GitHub", href: "https://github.com/HasNate618/AWARE" }, { label: "Devpost", href: "https://devpost.com/software/a-w-a-r-e-autonomous-witness-and-response-engine" }],
       stats: [

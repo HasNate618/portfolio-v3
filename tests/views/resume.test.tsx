@@ -1,5 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import fs from "node:fs";
 import { renderToStaticMarkup } from "react-dom/server";
 import { ResumeView } from "../../src/components/views/ResumeView";
 import { getPage } from "../../src/lib/content";
@@ -121,7 +122,7 @@ test("each resume project gets the content subsection with its own name", () => 
     const start = html.indexOf(`>${project.name}</h3>`);
     assert.ok(start !== -1, `missing ${project.name}`);
   }
-  const homelab = html.slice(html.indexOf(">NixOS homelab</h3>"), html.indexOf(">AWARE</h3>"));
+  const homelab = html.slice(html.indexOf(">NixOS homelab</h3>"), html.indexOf(">PartCraft</h3>"));
   assert.match(homelab, /sops-nix/);
   assert.doesNotMatch(homelab, /YOLOv8/);
 });
@@ -132,4 +133,37 @@ test("the web resume mirrors the PDF: no stack chips, and each role title appear
     const count = html.split(role.role).length - 1;
     assert.equal(count, 1, `the ${role.org} role title shows ${count} times`);
   }
+});
+
+/*
+ * The page renders its projects by filtering site.ts on `onResume` and pulling
+ * each one's bullets from content/resume.md by name. On 2026-12-14 PartCraft
+ * was added to the markdown and the manifest but not to `onResume`, so the page
+ * listed four projects: no PartCraft, and AWARE as a heading with no bullets.
+ * These two tests pin the pairing from both sides.
+ */
+test("every project on /resume has bullets in the content file", () => {
+  const projects = html.slice(html.indexOf('id="projects"'), html.indexOf('id="hackathon-awards"'));
+  for (const project of site.projects.filter((p) => p.onResume)) {
+    const start = projects.indexOf(`>${project.name}</h3>`);
+    assert.ok(start !== -1, `${project.name} is flagged onResume but missing from the page`);
+    const next = projects.indexOf("<h3", start + 1);
+    const block = projects.slice(start, next === -1 ? undefined : next);
+    assert.match(block, /<li>/, `${project.name} renders with a heading but no bullets`);
+  }
+});
+
+test("the page's projects are the ones the content file describes, in PDF order", () => {
+  const section = html.slice(html.indexOf('id="projects"'), html.indexOf('id="hackathon-awards"'));
+  const shown = site.projects
+    .filter((p) => p.onResume)
+    .slice()
+    .sort((a, b) => a.order - b.order)
+    .map((p) => p.name);
+  assert.deepEqual(shown, ["Campus", "NixOS homelab", "PartCraft", "Clank"]);
+  const positions = shown.map((name) => section.indexOf(`>${name}</h3>`));
+  assert.deepEqual(positions, [...positions].sort((a, b) => a - b), "page order differs from the PDF");
+  const md = fs.readFileSync("content/resume.md", "utf8");
+  for (const name of shown) assert.ok(md.includes(`### ${name}`), `content/resume.md has no ${name} section`);
+  assert.ok(!md.includes("### AWARE"), "AWARE is off the applied-ai résumé");
 });
