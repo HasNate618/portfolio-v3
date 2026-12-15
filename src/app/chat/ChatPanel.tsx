@@ -184,7 +184,7 @@ export function ChatPanel({ starters, introHtml }: { starters: string[]; introHt
             <div className="bubble-assistant mr-auto w-fit max-w-[92%] border border-rule bg-bubble px-4 py-3">
               <p className="sr-only">Assistant</p>
               <div
-                className="markdown max-w-[68ch] leading-relaxed text-fg"
+                className="markdown max-w-[80ch] leading-relaxed text-fg"
                 // pi-lens-ignore: dangerously-set-inner-html
                 dangerouslySetInnerHTML={{ __html: introHtml }}
               />
@@ -220,7 +220,7 @@ export function ChatPanel({ starters, introHtml }: { starters: string[]; introHt
                      * markup reaches the DOM.
                      */}
                     <div
-                      className={`markdown max-w-[68ch] leading-relaxed text-fg ${
+                      className={`markdown max-w-[80ch] leading-relaxed text-fg ${
                         streaming ? "streaming-text" : ""
                       }`}
                       dangerouslySetInnerHTML={{

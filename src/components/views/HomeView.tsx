@@ -43,20 +43,20 @@ export function HomeView({ page }: { page: Page }) {
       <h1 className="sr-only">{page.title}</h1>
 
       {/*
-       * Two columns once there is room for them. The measure stays at 68ch, so
+       * Two columns once there is room for them. The measure stays at 80ch, so
        * the extra width buys a second column of content rather than longer
        * lines: the statement on the left, the facts it leaves out on the right.
        */}
-      <div className="grid gap-8 2xl:grid-cols-[minmax(0,68ch)_minmax(0,1fr)] 2xl:gap-12">
+      <div className="grid gap-8 2xl:grid-cols-[minmax(0,80ch)_minmax(0,1fr)] 2xl:gap-12">
         <div>
-          <p className="max-w-[68ch] text-fg">
+          <p className="max-w-[80ch] text-fg">
             {site.identity.year} in {site.identity.program} at {site.identity.education.school}, graduating{" "}
             {site.identity.graduation}. Looking for a{" "}
             {site.identity.seeking}.
           </p>
 
           <div
-            className="rich-text mt-6 max-w-[68ch] leading-relaxed"
+            className="rich-text mt-6 max-w-[80ch] leading-relaxed"
             // pi-lens-ignore: dangerously-set-inner-html
             dangerouslySetInnerHTML={{ __html: renderMarkdown(stripLeadingH1(page.body, page.title)) }}
           />
@@ -104,7 +104,7 @@ export function HomeView({ page }: { page: Page }) {
                 {experience.location} · {experience.dates}
               </p>
               {experience.homeLines?.length ? (
-                /* No 68ch cap: these cards span the content column, and a
+                /* No 80ch cap: these cards span the content column, and a
                    narrow column of bullets left a third of each card empty. */
                 <ul className="mt-3 flex list-disc flex-col gap-2 pl-5 leading-relaxed marker:text-muted">
                   {experience.homeLines.map((line) => (
@@ -172,7 +172,7 @@ export function HomeView({ page }: { page: Page }) {
       <h2 id="awards" className="section-label mt-16">
         Awards
       </h2>
-      <p className="mt-4 max-w-[68ch] leading-relaxed">
+      <p className="mt-4 max-w-[80ch] leading-relaxed">
         {site.hackathons.awards} awards across {site.hackathons.entered} hackathons.{" "}
         {site.identity.education.honors} at {site.identity.education.school}.{" "}
         <Link href="/projects#hackathon-awards" className="font-medium text-accent hover:text-fg">

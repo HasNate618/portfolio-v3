@@ -8,11 +8,11 @@ export function NowView({ page }: { page: Page }) {
       <h1 className="text-4xl font-bold tracking-tight text-fg sm:text-5xl">{page.title}</h1>
 
       <div
-        className="rich-text mt-6 max-w-[68ch] leading-relaxed"
+        className="rich-text mt-6 max-w-[80ch] leading-relaxed"
         dangerouslySetInnerHTML={{ __html: renderMarkdown(stripLeadingH1(page.body, page.title)) }}
       />
 
-      <p className="mt-8 max-w-[68ch] leading-relaxed">
+      <p className="mt-8 max-w-[80ch] leading-relaxed">
         Looking for a {site.identity.seeking}. I graduate in {site.identity.graduation}. If you are hiring, email me at{" "}
         <a href={`mailto:${site.contact.email}`} className="text-accent hover:text-fg">
           {site.contact.email}

@@ -52,7 +52,7 @@ export function ProjectCard({ project, id }: { project: Project; id?: string }) 
             <ProjectMetaRow projectId={project.id} />
           </div>
           <AwardBadge projectName={project.name} />
-          <p className="mt-2 max-w-[68ch] leading-relaxed">{project.covers}</p>
+          <p className="mt-2 max-w-[80ch] leading-relaxed">{project.covers}</p>
           <div className="mt-3">
             <StackList projectId={project.id} />
           </div>

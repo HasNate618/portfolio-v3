@@ -27,7 +27,7 @@ function Body({ source }: { source: string }) {
   if (!source) return null;
   return (
     <div
-      className="rich-text mt-3 max-w-[68ch] leading-relaxed"
+      className="rich-text mt-3 max-w-[80ch] leading-relaxed"
       dangerouslySetInnerHTML={{ __html: renderMarkdown(source) }}
     />
   );
@@ -106,7 +106,7 @@ export function ResumeView({ page }: { page: Page }) {
         <h2 id="education" className="section-label">
           Education
         </h2>
-        <p className="mt-3 max-w-[68ch] leading-relaxed">
+        <p className="mt-3 max-w-[80ch] leading-relaxed">
           <span className="font-medium text-fg">
             {education.school} · {education.location}
           </span>
@@ -153,10 +153,10 @@ export function ResumeView({ page }: { page: Page }) {
         <h2 id="hackathon-awards" className="section-label">
           Hackathon Awards
         </h2>
-        <p className="mt-3 max-w-[68ch] leading-relaxed">
+        <p className="mt-3 max-w-[80ch] leading-relaxed">
           {site.hackathons.awards} awards across {site.hackathons.entered} hackathons.
         </p>
-        <ul className="mt-3 flex max-w-[68ch] list-disc flex-col gap-1 pl-5 leading-relaxed">
+        <ul className="mt-3 flex max-w-[80ch] list-disc flex-col gap-1 pl-5 leading-relaxed">
           {site.awards.map((award) => (
             <li key={`${award.event}-${award.year}`}>
               {award.prize} · {award.event} ({award.project})
@@ -170,7 +170,7 @@ export function ResumeView({ page }: { page: Page }) {
           Technical Skills
         </h2>
         {skills.map((group) => (
-          <p key={group.group} className="mt-3 max-w-[68ch] leading-relaxed">
+          <p key={group.group} className="mt-3 max-w-[80ch] leading-relaxed">
             <span className="font-medium text-fg">{group.group}:</span> {group.items.join(", ")}
           </p>
         ))}

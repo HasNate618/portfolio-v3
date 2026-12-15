@@ -54,7 +54,7 @@ export function ProjectsView({ page }: { page: Page }) {
       <h1 className="text-4xl font-bold tracking-tight text-fg sm:text-5xl">{page.title}</h1>
 
       <div
-        className="rich-text mt-6 max-w-[68ch] leading-relaxed"
+        className="rich-text mt-6 max-w-[80ch] leading-relaxed"
         // pi-lens-ignore: dangerouslySetInnerHTML
         dangerouslySetInnerHTML={{ __html: renderMarkdown(stripLeadingH1(page.body, page.title)) }}
       />

@@ -31,14 +31,21 @@ export function CaseStudy({
   const project = page.id ? getProject(page.id) : undefined;
   const experience = page.id ? getExperienceById(page.id) : undefined;
 
+  /*
+   * One cap on the article, not one per block: a per-block `80ch` is measured
+   * in that block's own font, so the larger description overhung the body
+   * measure, and blocks with no cap at all — the Stack section and the
+   * next-case-study rule at the foot — ran to the full column width. Inside
+   * the article every block shares the body's right edge.
+   */
   return (
-    <article>
+    <article className="max-w-[80ch]">
       <CaseStudyBack href={backHref} label={backLabel} />
 
       <h1 className="mt-6 text-4xl font-bold tracking-tight text-fg sm:text-5xl">{page.title}</h1>
 
       {page.description ? (
-        <p className="mt-4 max-w-[68ch] text-lg leading-relaxed text-muted">{page.description}</p>
+        <p className="mt-4 text-lg leading-relaxed text-muted">{page.description}</p>
       ) : null}
 
       <div className="mt-4">
@@ -57,13 +64,13 @@ export function CaseStudy({
 
       {project ? <AwardBadge projectName={project.name} /> : null}
 
-      <ProjectMedia media={project?.media} className="mt-8 max-w-2xl" />
+      <ProjectMedia media={project?.media} className="mt-8" />
 
       {/* No "On this page" box: a case study is short enough to read
           straight through, and the box pushed the body below the fold. */}
 
       <div
-        className="rich-text mt-10 max-w-[68ch] leading-relaxed"
+        className="rich-text mt-10 leading-relaxed"
         dangerouslySetInnerHTML={{ __html: renderMarkdown(stripLeadingH1(page.body, page.title)) }}
       />
 

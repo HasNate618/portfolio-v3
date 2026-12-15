@@ -73,7 +73,7 @@ A route content file may not contain a bare figure or stack list that `site.ts` 
 
 ## Accessibility constraints
 
-- 4.5:1 contrast floor, 16px body, ~68ch measure, 2px focus ring.
+- 4.5:1 contrast floor, 16px body, ~80ch measure, 2px focus ring.
 - Real headings, `aria-current="page"`, skip link, real `<table>` with captions.
 - Nothing animates by itself; `prefers-reduced-motion` honored.
 - Every route reads with JS off except `/chat`. `/chat` renders server-side shell plus a `<noscript>` starter list.

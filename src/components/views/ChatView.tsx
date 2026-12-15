@@ -26,7 +26,7 @@ export function ChatView({ page }: { page: Page }) {
       <h1 className="sr-only">{page.title}</h1>
 
       <noscript>
-        <p className="mt-6 max-w-[68ch] leading-relaxed">
+        <p className="mt-6 max-w-[80ch] leading-relaxed">
           The chat needs JavaScript. Everything it knows is on the projects, experience and resume
           pages, and in plain text at{" "}
           <a href="/llms.txt" className="text-accent">
